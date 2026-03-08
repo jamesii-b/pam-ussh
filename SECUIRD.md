@@ -102,7 +102,9 @@ Allow sudo to preserve SSH_AUTH_SOCK and Secuird credentials:
 
 ```bash
 echo 'Defaults    env_keep += "SSH_AUTH_SOCK SSH_AGENT_PID SECUIRD_API_URL SECUIRD_API_KEY"' | sudo tee -a /etc/sudoers
+echo 'Defaults    timestamp_timeout=0' | sudo tee -a /etc/sudoers
 ```
+The Line `timestamp_timeout=0` enforces to call SECUIRD for checking sudo access everytime instead of 15 min PAM Cache
 
 ### Step 8: Set Environment Variables
 
